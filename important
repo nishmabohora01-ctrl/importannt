@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>important files</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* ----------- HOME ----------- */
+
+#home{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffe6ef;
+}
+
+#home a{
+    font-size:30px;
+    text-decoration:none;
+    background:#ff4f8b;
+    color:white;
+    padding:20px 35px;
+    border-radius:15px;
+}
+
+/* ----------- SCREEN 1 ----------- */
+
+#screen1{
+    position:fixed;
+    inset:0;
+    display:none;
+    background:#ffb6c1;
+}
+
+#bgHearts span{
+    position:fixed;
+    bottom:-40px;
+    animation:up 8s linear infinite;
+    font-size:22px;
+    opacity:.8;
+}
+
+@keyframes up{
+    to{ transform:translateY(-110vh); opacity:0; }
+}
+
+.box{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:35px 40px;
+    border-radius:20px;
+    text-align:center;
+    z-index:10;
+    min-width:260px;
+}
+
+h1{
+    color:#e6005c;
+    animation:move 2s infinite alternate;
+}
+
+@keyframes move{
+    from{letter-spacing:2px;}
+    to{letter-spacing:6px;}
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 22px;
+    margin:10px;
+    background:#ff4f8b;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.no{ background:#ff7a7a; }
+
+/* ----------- SCREEN 2 (ARE YOU SURE) ----------- */
+
+#screen2{
+    position:fixed;
+    inset:0;
+    display:none;
+    background:
+        linear-gradient(rgba(255,192,203,.4),rgba(255,192,203,.4));
+}
+
+#girlBg{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:180px;
+    opacity:.25;
+}
+
+/* ----------- FALLING ROSES / FLOWERS ----------- */
+
+.rose{
+    position:fixed;
+    top:-40px;
+    font-size:26px;
+    animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* ----------- FINAL SCREEN ----------- */
+
+#final{
+    position:fixed;
+    inset:0;
+    display:none;
+    background:#ff2f6d;
+    overflow:hidden;
+}
+
+.smallHearts span{
+    position:fixed;
+    top:-20px;
+    font-size:14px;
+    animation:fallSmall 6s linear infinite;
+}
+
+@keyframes fallSmall{
+    to{transform:translateY(110vh);opacity:0;}
+}
+
+#finalContent{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    font-size:36px;
+    z-index:10;
+}
+
+.stickers{
+    font-size:50px;
+    margin-top:15px;
+}
+
+.people{
+    font-size:70px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home">
+    <a href="#" onclick="openFirst()">important files</a>
+</div>
+
+<!-- SCREEN 1 -->
+<div id="screen1">
+    <div id="bgHearts"></div>
+
+    <div class="box">
+        <h1>Will u be my Valentine? 💖</h1>
+        <div>
+            <span class="btn" onclick="goSure()">Yes</span>
+            <span class="btn no">No</span>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2">
+
+    <div id="girlBg">👧</div>
+
+    <div class="box">
+        <h1>Are u sure honey? 🌹</h1>
+        <div>
+            <span class="btn" onclick="finalYes()">Yes</span>
+            <span class="btn no">No</span>
+        </div>
+    </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="final">
+
+    <div class="smallHearts" id="smallHearts"></div>
+
+    <div id="finalContent">
+        💖 That's my pookie<br>
+        I love you 💘
+
+        <div class="stickers">🥤🍹🍷</div>
+        <div class="people">👦💞👧</div>
+    </div>
+
+</div>
+
+<script>
+function openFirst(){
+    document.getElementById("home").style.display="none";
+    document.getElementById("screen1").style.display="block";
+
+    for(let i=0;i<35;i++){
+        let h=document.createElement("span");
+        h.innerText = Math.random()>0.5 ? "💗" : "❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDelay=Math.random()*8+"s";
+        document.getElementById("bgHearts").appendChild(h);
+    }
+}
+
+let roseTimer;
+
+function goSure(){
+    document.getElementById("screen1").style.display="none";
+    document.getElementById("screen2").style.display="block";
+
+    roseTimer = setInterval(()=>{
+        let r=document.createElement("div");
+        r.className="rose";
+        r.innerText="🌹";
+        r.style.left=Math.random()*100+"vw";
+        document.body.appendChild(r);
+        setTimeout(()=>r.remove(),5000);
+    },250);
+}
+
+function finalYes(){
+    clearInterval(roseTimer);
+
+    document.getElementById("screen2").style.display="none";
+    document.getElementById("final").style.display="block";
+
+    for(let i=0;i<80;i++){
+        let s=document.createElement("span");
+        s.innerText="💗";
+        s.style.left=Math.random()*100+"vw";
+        s.style.animationDelay=Math.random()*6+"s";
+        document.getElementById("smallHearts").appendChild(s);
+    }
+}
+</script>
+
+</body>
+</html>
